@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Create New Task</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <ul>
+      {% for category, message in messages %}
+        <li style="color: {% if category == 'error' %}red{% else %}green{% endif %};">
+          {{ message }}
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endwith %}
+
+  <div id="container">
+    <div id="header">
+      <h1>🐱 Create New Task</h1>
+    </div>
+
+    <div id="content">
+      <form method="POST" action="/create_task">
+          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+      
+          <div>
+              <label for="title">Title:</label>
+              <input type="text" id="title" name="title" placeholder="Enter title">
+          </div>
+
+          <br>
+
+          <div>
+              <label for="description">Description:</label>
+              <input type="text" id="description" name="description" placeholder="Enter description">
+          </div>
+
+          <br>
+
+          <div>
+              <label for="assigned_to">Assigned to user:</label>
+              <input type="text" id="assigned_to" name="assigned_to" placeholder="Enter user">
+          </div>
+
+          <br>
+
+          <div>
+              <input type="reset">
+          </div>
+
+          <br>
+
+          <div>
+              <input type="submit">
+          </div>
+          
+          <br>
+
+          <div>
+          <a href="{{ url_for('dashboard') }}">
+              <button type="button">Return to dashboard</button>
+          </a>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
+</html>

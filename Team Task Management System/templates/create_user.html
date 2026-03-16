@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Create New User</title>
+     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    {% with messages = get_flashed_messages(with_categories=true) %}
+  {% if messages %}
+    <ul>
+      {% for category, message in messages %}
+        <li style="color: {% if category == 'error' %}red{% else %}green{% endif %};">
+          {{ message }}
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+{% endwith %}
+
+    <div id="container">
+        <div id="header">
+
+            <h1>🐱 Create New User</h1>
+        </div>
+
+        <div id="content">
+            <form method="POST" action="/create_user">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+        
+                <div>
+                    <label for="username">Username:</label>
+                    <input type="text" id="username" name="username" placeholder="Enter username">
+                </div>
+
+                <br>
+
+                <div>
+                    <label for="password">Password:</label>
+                    <input type="password" id="password" name="password" placeholder="Enter password">
+                </div>
+
+                <br>
+
+                <div>
+                    <label for="confirm_password">Confirm password:</label>
+                    <input type="password" id="confirm_password" name="confirm_password" placeholder="Confirm password">
+                </div>
+
+                <br>
+
+                <div>
+                    <label for="role">Role:</label>
+                    <select id="role" name="role">
+                        <option value="member">Member</option>
+                        <option value="manager">Manager</option>
+                    </select>
+                </div>
+
+                <br>
+
+                <div>
+                    <input type="reset">
+                </div>
+
+                <br>
+
+                <div>
+                    <input type="submit">
+                </div>
+                
+                <br>
+
+                <div>
+                <a href="{{ url_for('dashboard') }}">
+                    <button type="button">Return to dashboard</button>
+                </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
